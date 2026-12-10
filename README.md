@@ -2,7 +2,7 @@
 
 A small RAG service that answers employee questions from a set of company policy documents, cites where each answer came from, and says so when the documents don't cover the question.
 
-This was built for the Talent Nation AI Engineer practical assessment. The brief gives us ten policy documents from a fictional company (Kestrel Nova Ltd), fifteen test questions, and an API contract the service has to follow. Some of the questions can be answered from the documents, some need facts from two different policies, and some can't be answered at all. The assistant has to handle all three cases without guessing.
+This was built for the Talent Nation AI Engineer practical assessment. The brief provides ten policy documents from a fictional company (Kestrel Nova Ltd), fifteen test questions, and an API contract the service has to follow. Some of the questions can be answered from the documents, some need facts from two different policies, and some can't be answered at all. The assistant has to handle all three cases without guessing.
 
 This is an assessment project, not a production HR tool. The policies are fictional and the evaluation set is small (more on that near the end).
 
@@ -14,7 +14,7 @@ You send a question to `POST /ask`. The service finds the most relevant policy s
 { "doc_id": "04_business_travel_policy", "section": "4", "quote": "Domestic hotels: maximum **NGN 80,000 per night**." }
 ```
 
-If the policies don't contain the answer, you get `answered: false`, a short explanation, and an empty citation list. If something breaks on our side (the model provider is down, the vector store can't be read, the model returns a citation we can't verify), you get a `500` with an error message. A failure is never reported as a polite refusal.
+If the policies don't contain the answer, you get `answered: false`, a short explanation, and an empty citation list. If something breaks on the server side (the model provider is down, the vector store can't be read, the model returns a citation that can't be verified), you get a `500` with an error message. A failure is never reported as a polite refusal.
 
 ## How it works
 
@@ -29,27 +29,27 @@ Serving is the FastAPI app. On startup it opens the existing ChromaDB index. It 
 3. Checks every citation against the sections that were actually retrieved for this request.
 4. Returns the answer, or a refusal, or a `500`.
 
-Step 3 is the part we care most about. The model cites a chunk ID and quotes the supporting text. The backend then confirms the chunk ID was one of the six retrieved, confirms the quote really appears in that chunk (tolerating Markdown symbols and typographic differences like non-breaking hyphens), and replaces the quote with the exact text from the source file. The `doc_id` and `section` in the final response come from stored metadata, not from the model. A citation that fails any of these checks causes the whole response to be rejected.
+Step 3 is the part I focused on most. The model cites a chunk ID and quotes the supporting text. The backend then confirms the chunk ID was one of the six retrieved, confirms the quote really appears in that chunk (tolerating Markdown symbols and typographic differences like non-breaking hyphens), and replaces the quote with the exact text from the source file. The `doc_id` and `section` in the final response come from stored metadata, not from the model. A citation that fails any of these checks causes the whole response to be rejected.
 
 This catches invented citations and altered quotes. It does not prove the cited text actually supports the claim being made. That still takes a human reading the answer, which is why the evaluation below was audited by hand.
 
 ## Choices worth knowing about
 
-The brief left the model and tooling choices open, so here is what we picked and the short reasoning.
+The brief left the model and tooling choices open, so here is what I picked and the short reasoning.
 
 **Section-aware splitting.** Every section in the supplied policies is between 79 and 355 characters. Splitting by fixed-size windows would have merged unrelated sections and made it harder to report the right section number in a citation. Splitting on the headings keeps each rule with its exceptions and maps directly to the `section` field the API contract wants. There is a paragraph-based fallback for sections over 1,500 characters, but none of the current documents need it.
 
-**Gemini `gemini-embedding-001` for embeddings.** We use the free tier through the REST API, at 768 dimensions (the model supports up to 3072, and 768 is enough for this corpus). Document and question embeddings use different task types, and all 48 sections can be embedded in a single batch request. Nothing is downloaded locally.
+**Gemini `gemini-embedding-001` for embeddings.** I used the free tier through the REST API, at 768 dimensions (the model supports up to 3072, and 768 is enough for this corpus). Document and question embeddings use different task types, and all 48 sections can be embedded in a single batch request. Nothing is downloaded locally.
 
-**ChromaDB for storage.** It runs in-process, persists to a folder, and needs no separate server. We always pass in our own vectors, so Chroma never tries to load an embedding model of its own.
+**ChromaDB for storage.** It runs in-process, persists to a folder, and needs no separate server. The code always passes in its own vectors, so Chroma never tries to load an embedding model of its own.
 
-**Groq `openai/gpt-oss-120b` for answers.** Also on a free tier. It supports strict JSON Schema output, which keeps the response shape predictable, and responses in our runs took about a second.
+**Groq `openai/gpt-oss-120b` for answers.** Also on a free tier. It supports strict JSON Schema output, which keeps the response shape predictable, and responses in my runs took about a second.
 
-**Plain cosine search, no reranker or hybrid search.** In a check of all 15 questions before any generation was added, the expected section was already in the top two results for every answerable question, including the two that need two policies. Extra retrieval machinery would have added complexity without fixing anything we could measure. This is a statement about this small corpus, not about retrieval in general.
+**Plain cosine search, no reranker or hybrid search.** In a check of all 15 questions before any generation was added, the expected section was already in the top two results for every answerable question, including the two that need two policies. Extra retrieval machinery would have added complexity without fixing anything I could measure. This is a statement about this small corpus, not about retrieval in general.
 
 **No similarity cutoff for refusals.** The three unanswerable questions still scored around 0.57 to 0.63 against their closest sections, which isn't far from some of the answerable ones. A fixed threshold would have been a guess. Refusals come from the model being told to answer only from the supplied text, plus the citation checks above.
 
-The HTTP clients for both providers are written directly with `httpx` instead of using vendor SDKs. The full reasoning and the alternatives we looked at are in [docs/engineering-log.md](docs/engineering-log.md).
+The HTTP clients for both providers are written directly with `httpx` instead of using vendor SDKs. The full reasoning and the alternatives I looked at are in [docs/engineering-log.md](docs/engineering-log.md).
 
 ## Setup
 
@@ -105,7 +105,7 @@ It prints the top six sections with their document, section number, and similari
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-The service listens on port 8000. To use a different port, change the --port value in the command. (`PORT` in `.env.example` documents the default but isn't read by the `uvicorn` command itself.)
+The service listens on port 8000. To use a different port, change the `--port` value in the command. (`PORT` in `.env.example` documents the default but isn't read by the `uvicorn` command itself.)
 
 If you just want to try the endpoints without any API keys, there's an offline demo mode. It builds a throwaway index in a temp directory using a fake embedder and a scripted fake LLM that only knows a handful of questions, so treat it as a smoke test and nothing more:
 
@@ -216,7 +216,7 @@ The suite has 82 tests and runs without network access or API keys. It uses a fa
 
 ## Evaluation
 
-The 15 supplied questions are in `evaluation/test_questions.csv`. Talent Nation didn't provide an answer key, so `evaluation/manifest.json` holds one we wrote ourselves by reading the policies: which section(s) should support each answer, which facts must appear, and which questions should be refused. It's there so the scoring is transparent and open to challenge, not because it's official.
+The 15 supplied questions are in `evaluation/test_questions.csv`. Talent Nation didn't provide an answer key, so `evaluation/manifest.json` holds one I wrote myself by reading the policies: which section(s) should support each answer, which facts must appear, and which questions should be refused. It's there so the scoring is transparent and open to challenge, not because it's official.
 
 To run the evaluation:
 
@@ -240,7 +240,7 @@ I used a 20-second delay between requests during the evaluation to manage Groq's
 
 Every answer and citation in `results.csv` was checked by hand against the original policy files. All 15 rows are in [results.csv](results.csv).
 
-This was the second live run. The first run had two real problems and one scoring error, all fixed before the second run. In short: the model sometimes returned typographic characters in quotes that our matcher rejected (which broke Q1), our own scorer wrongly marked Q2 as partially correct, and the Q7 answer stated a police-report requirement that only applies to stolen laptops. The first run's CSV is kept as `evaluation/results/run1_baseline_results.csv`. The details are in [docs/engineering-log.md](docs/engineering-log.md).
+This was the second live run. The first run had two real problems and one scoring error, all fixed before the second run. In short: the model sometimes returned typographic characters in quotes that my matcher rejected (which broke Q1), my own scorer wrongly marked Q2 as partially correct, and the Q7 answer stated a police-report requirement that only applies to stolen laptops. The first run's CSV is kept as `evaluation/results/run1_baseline_results.csv`. The details are in [docs/engineering-log.md](docs/engineering-log.md).
 
 ### How much to read into this
 
