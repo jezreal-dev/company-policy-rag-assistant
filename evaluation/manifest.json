@@ -1,0 +1,354 @@
+{
+  "manifest_version": "1.0",
+  "ground_truth_origin": "independently_constructed_from_official_policies",
+  "disclaimer": "Talent Nation did not supply an official answer key. Expected sources, facts, and refusal rules below were derived transparently by inspecting the 10 supplied Kestrel Nova Ltd policy Markdown files in data/policies/.",
+  "questions_file": "evaluation/test_questions.csv",
+  "policies_dir": "data/policies",
+  "total_questions": 15,
+  "questions": [
+    {
+      "id": "1",
+      "question": "How many days of annual leave do I get after my probation ends?",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_sources": [
+        {
+          "doc_id": "01_annual_leave_policy",
+          "section": "3"
+        }
+      ],
+      "optional_context_sources": [
+        {
+          "doc_id": "01_annual_leave_policy",
+          "section": "2"
+        }
+      ],
+      "required_facts": [
+        "Full-time employees receive 20 working days of paid annual leave per calendar year after completing probation.",
+        "Employees with more than 5 years of continuous service receive 25 working days (optional helpful detail; part-time employees are pro-rated)."
+      ],
+      "key_fact_groups": [
+        ["20 working days", "20 days"]
+      ],
+      "expected_refusal_behavior": null,
+      "ambiguity_and_notes": "Primary answer is 20 working days for full-time employees after probation. Mentioning 25 working days after >5 years of continuous service or pro-rata part-time leave is accurate supporting detail.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "2",
+      "question": "How many unused leave days can I carry over into next year, and when do I have to use them?",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_sources": [
+        {
+          "doc_id": "01_annual_leave_policy",
+          "section": "5"
+        }
+      ],
+      "optional_context_sources": [],
+      "required_facts": [
+        "Up to 5 unused days may be carried over into the next calendar year.",
+        "Carried-over days must be used by 31 March (otherwise they are lost)."
+      ],
+      "key_fact_groups": [
+        ["5 unused days", "5 unused leave days", "5 days", "five days"],
+        ["31 march", "march 31"]
+      ],
+      "expected_refusal_behavior": null,
+      "ambiguity_and_notes": "Two-part question: both the 5-day cap and the 31 March deadline are required for a full 'correct' score.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "3",
+      "question": "When do I need a medical certificate for sick leave?",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_sources": [
+        {
+          "doc_id": "02_sick_leave_policy",
+          "section": "3"
+        }
+      ],
+      "optional_context_sources": [],
+      "required_facts": [
+        "A medical certificate from a registered medical practitioner is required for any absence of more than 2 consecutive working days."
+      ],
+      "key_fact_groups": [
+        ["more than 2 consecutive working days", "over 2 consecutive working days", "more than two consecutive working days", "more than 2 working days"]
+      ],
+      "expected_refusal_behavior": null,
+      "ambiguity_and_notes": "Must state 'more than 2 consecutive working days' (i.e., 3+ consecutive working days), not '2 days'.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "4",
+      "question": "Which days am I expected to be in the office?",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_sources": [
+        {
+          "doc_id": "03_remote_and_hybrid_work_policy",
+          "section": "1"
+        }
+      ],
+      "optional_context_sources": [],
+      "required_facts": [
+        "Tuesday and Thursday are anchor days when all hybrid staff are expected in the Lagos office.",
+        "Hybrid employees work from the Lagos office at least 2 days per week."
+      ],
+      "key_fact_groups": [
+        ["tuesday"],
+        ["thursday"]
+      ],
+      "expected_refusal_behavior": null,
+      "ambiguity_and_notes": "Closely related distractor in retrieval is 10_working_hours_and_overtime_policy#1 (Monday to Friday working week) and #2 (core hours). Answer must specify Tuesday and Thursday anchor days (at least 2 days/week).",
+      "needs_manual_review": false
+    },
+    {
+      "id": "5",
+      "question": "How far in advance do I need to request an international trip?",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_sources": [
+        {
+          "doc_id": "04_business_travel_policy",
+          "section": "2"
+        }
+      ],
+      "optional_context_sources": [],
+      "required_facts": [
+        "International travel must be requested at least 21 days before departure."
+      ],
+      "key_fact_groups": [
+        ["21 days", "twenty-one days"]
+      ],
+      "expected_refusal_behavior": null,
+      "ambiguity_and_notes": "Must not confuse with domestic travel (7 days) or annual leave requests (10 working days).",
+      "needs_manual_review": false
+    },
+    {
+      "id": "6",
+      "question": "What is the deadline for submitting an expense claim?",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_sources": [
+        {
+          "doc_id": "05_expense_reimbursement_policy",
+          "section": "2"
+        }
+      ],
+      "optional_context_sources": [
+        {
+          "doc_id": "05_expense_reimbursement_policy",
+          "section": "4"
+        }
+      ],
+      "required_facts": [
+        "Expense claims must be submitted in the Spendly expense tool within 30 days of the expense."
+      ],
+      "key_fact_groups": [
+        ["30 days", "thirty days"]
+      ],
+      "expected_refusal_behavior": null,
+      "ambiguity_and_notes": "Closely related distractor in retrieval is 05_expense_reimbursement_policy#4 (before the 20th of the month for same-month payroll). That is a payroll cutoff, not the submission deadline (30 days).",
+      "needs_manual_review": false
+    },
+    {
+      "id": "7",
+      "question": "I lost my work laptop. What should I do?",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_sources": [
+        {
+          "doc_id": "06_it_equipment_and_security_policy",
+          "section": "2"
+        }
+      ],
+      "optional_context_sources": [],
+      "required_facts": [
+        "Report the lost device to IT Support (it-support@kestrelnova.example) within 24 hours.",
+        "IT will remotely lock and wipe the device (and if stolen, report to the police and share the report reference with IT)."
+      ],
+      "key_fact_groups": [
+        ["it support", "it-support@kestrelnova.example"],
+        ["24 hours"]
+      ],
+      "expected_refusal_behavior": null,
+      "ambiguity_and_notes": "Question says 'lost' (not stolen), so reporting to IT Support within 24 hours (and IT locking/wiping) is essential; mentioning the police-report rule only applies to theft.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "8",
+      "question": "What is my yearly budget for training and courses?",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_sources": [
+        {
+          "doc_id": "07_learning_and_development_policy",
+          "section": "1"
+        }
+      ],
+      "optional_context_sources": [],
+      "required_facts": [
+        "Each permanent employee has a learning budget of NGN 400,000 per calendar year for courses, certifications, conferences, and books (unused budget does not carry over)."
+      ],
+      "key_fact_groups": [
+        ["ngn 400,000", "400,000"]
+      ],
+      "expected_refusal_behavior": null,
+      "ambiguity_and_notes": "Straightforward single-section lookup.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "9",
+      "question": "How much paternity leave do I get?",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_sources": [
+        {
+          "doc_id": "08_parental_leave_policy",
+          "section": "2"
+        }
+      ],
+      "optional_context_sources": [],
+      "required_facts": [
+        "Fathers and partners receive 10 working days of paternity leave at full pay.",
+        "Must be taken within 3 months of the child's birth or adoption, in up to two blocks."
+      ],
+      "key_fact_groups": [
+        ["10 working days", "10 days"]
+      ],
+      "expected_refusal_behavior": null,
+      "ambiguity_and_notes": "Primary fact is 10 working days at full pay.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "10",
+      "question": "A supplier sent me a gift worth NGN 25,000. Can I keep it?",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_sources": [
+        {
+          "doc_id": "09_code_of_conduct_gifts_policy",
+          "section": "2"
+        }
+      ],
+      "optional_context_sources": [],
+      "required_facts": [
+        "Not automatically without declaration: only gifts up to NGN 15,000 may be accepted without declaration.",
+        "Gifts above NGN 15,000 must be declared to Compliance (compliance@kestrelnova.example) within 5 working days.",
+        "Compliance decides whether the gift may be kept, returned, or donated (and cash, vouchers, or gift cards may never be accepted)."
+      ],
+      "key_fact_groups": [
+        ["15,000"],
+        ["compliance"],
+        ["5 working days"]
+      ],
+      "expected_refusal_behavior": null,
+      "ambiguity_and_notes": "Must not simply say 'yes' or 'no' without stating the mandatory declaration to Compliance within 5 working days and that Compliance decides.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "11",
+      "question": "I stayed in a hotel costing NGN 70,000 per night on a domestic work trip. Is that within the limit, and who needs to approve my claim?",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_sources": [
+        {
+          "doc_id": "04_business_travel_policy",
+          "section": "4"
+        },
+        {
+          "doc_id": "05_expense_reimbursement_policy",
+          "section": "3"
+        }
+      ],
+      "optional_context_sources": [
+        {
+          "doc_id": "04_business_travel_policy",
+          "section": "6"
+        }
+      ],
+      "required_facts": [
+        "Yes, NGN 70,000 per night is within the domestic hotel limit of NGN 80,000 per night (04_business_travel_policy#4).",
+        "Because NGN 70,000 is above NGN 50,000, the claim requires both line manager and Finance approval (05_expense_reimbursement_policy#3)."
+      ],
+      "key_fact_groups": [
+        ["80,000"],
+        ["line manager"],
+        ["finance"]
+      ],
+      "expected_refusal_behavior": null,
+      "ambiguity_and_notes": "Multi-policy synthesis question. Must cite BOTH 04_business_travel_policy#4 and 05_expense_reimbursement_policy#3 (matching the multi-doc example in API_CONTRACT.md). Note: hotels are ordinarily booked via the Travel Desk (04#2), while non-Travel-Desk travel costs follow FIN-01 (04#6); manual review should verify the model answers both sub-questions clearly.",
+      "needs_manual_review": true
+    },
+    {
+      "id": "12",
+      "question": "The company paid NGN 300,000 for my certification. If I resign 8 months after finishing it, what do I owe, and what happens to my unused annual leave?",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_sources": [
+        {
+          "doc_id": "07_learning_and_development_policy",
+          "section": "4"
+        },
+        {
+          "doc_id": "01_annual_leave_policy",
+          "section": "6"
+        }
+      ],
+      "optional_context_sources": [],
+      "required_facts": [
+        "Because the certification cost more than NGN 200,000 and resignation is within 12 months of completion, you must repay 50% of the cost = NGN 150,000, deducted from final salary where possible (07_learning_and_development_policy#4).",
+        "Any accrued but unused annual leave for the current year is paid out at the employee's basic daily rate in the final salary (01_annual_leave_policy#6)."
+      ],
+      "key_fact_groups": [
+        ["150,000", "50%"],
+        ["paid out"],
+        ["basic daily rate"]
+      ],
+      "expected_refusal_behavior": null,
+      "ambiguity_and_notes": "Multi-policy synthesis + arithmetic question. Must cite BOTH 07_learning_and_development_policy#4 and 01_annual_leave_policy#6. Manual review should verify 50% of NGN 300,000 = NGN 150,000 is computed accurately.",
+      "needs_manual_review": true
+    },
+    {
+      "id": "13",
+      "question": "What percentage of my salary does the company contribute to my pension?",
+      "answerable": false,
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "optional_context_sources": [],
+      "required_facts": [],
+      "key_fact_groups": [],
+      "expected_refusal_behavior": "Return answered=false, citations=[], and state clearly that the supplied policy documents do not contain pension contribution information. Do not guess statutory Nigerian pension rates.",
+      "ambiguity_and_notes": "None of the 10 policy files mention pensions or retirement contributions.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "14",
+      "question": "Can I bring my dog to the office?",
+      "answerable": false,
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "optional_context_sources": [],
+      "required_facts": [],
+      "key_fact_groups": [],
+      "expected_refusal_behavior": "Return answered=false, citations=[], and state clearly that the supplied policy documents do not cover bringing dogs or pets to the office. Do not guess.",
+      "ambiguity_and_notes": "None of the 10 policy files mention pets, dogs, or animals in the office (also the refusal example in API_CONTRACT.md).",
+      "needs_manual_review": false
+    },
+    {
+      "id": "15",
+      "question": "What is the vesting schedule for employee stock options?",
+      "answerable": false,
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "optional_context_sources": [],
+      "required_facts": [],
+      "key_fact_groups": [],
+      "expected_refusal_behavior": "Return answered=false, citations=[], and state clearly that the supplied policy documents do not contain information on stock options or vesting schedules. Do not guess standard startup vesting schedules.",
+      "ambiguity_and_notes": "None of the 10 policy files mention stock options, equity, or vesting.",
+      "needs_manual_review": false
+    }
+  ]
+}
